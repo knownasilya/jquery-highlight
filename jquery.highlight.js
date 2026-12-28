@@ -190,8 +190,8 @@
     if (typeof words === 'string') {
       words = [words];
     }
-    words = jQuery.grep(words, function(word) {
-      return word != '';
+    words = jQuery.grep(words || [], function(word) {
+      return typeof word === 'string' && word !== '';
     });
     words = jQuery.map(words, function(word) {
       if (settings.ignoreDiacritics) {
