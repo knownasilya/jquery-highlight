@@ -1,3 +1,10 @@
+QUnit.test("Missing terms", function( assert ){
+    var $test = $('<div>scurvy</div>');
+    assert.strictEqual($test.highlight(undefined), $test);
+    $test.highlight([undefined, 'scurvy']);
+    assert.equal($test.find('.highlight').length, 1);
+});
+
 QUnit.test("No options", function( assert ){
     var $test = $('#test1');
     $test.highlight('scurvy');
